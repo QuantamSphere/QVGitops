@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: avabot-service
+spec:
+  selector:
+    app: avabot
+  ports:
+    - name: http
+      protocol: TCP
+      port: 8001
+      targetPort: http

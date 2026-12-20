@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: avabot-deployment
+  labels:
+    app: avabot
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: avabot
+  template:
+    metadata:
+      labels:
+        app: avabot
+    spec:
+      containers:
+        - name: avabot
+          image: manojkrishnappa/qvavabot:latest
+          ports:
+            - name: http
+              containerPort: 8001
+          env:
+            - name: INTERNAL_SERVICE_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: qv-backend-secrets
+                  key: internal-service-secret
+            - name: GROQ_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: qv-avabot-secrets
+                  key: groq-api-key
+                  optional: true
+            - name: GROQ_MODEL
+              value: openai/gpt-oss-120b
+            - name: FASTEMBED_CACHE_PATH
+              value: /models
+          readinessProbe:
+            httpGet:
+              path: /api/v1/health/ready
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/v1/health/live
+              port: http
+            initialDelaySeconds: 20
+            periodSeconds: 20
