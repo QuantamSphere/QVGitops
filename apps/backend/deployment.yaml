@@ -25,11 +25,33 @@ spec:
               value: production
             - name: PORT
               value: "3001"
-            - name: DATABASE_URL
+            - name: DATABASE_HOST
               valueFrom:
                 secretKeyRef:
                   name: qv-backend-secrets
-                  key: database-url
+                  key: database-host
+            - name: DATABASE_PORT
+              valueFrom:
+                secretKeyRef:
+                  name: qv-backend-secrets
+                  key: database-port
+            - name: DATABASE_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: qv-backend-secrets
+                  key: database-name
+            - name: DATABASE_USER
+              valueFrom:
+                secretKeyRef:
+                  name: qv-backend-secrets
+                  key: database-user
+            - name: DATABASE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: qv-backend-secrets
+                  key: database-password
+            - name: DATABASE_URL
+              value: "postgresql://$(DATABASE_USER):$(DATABASE_PASSWORD)@$(DATABASE_HOST):$(DATABASE_PORT)/$(DATABASE_NAME)?schema=public&sslmode=require"
             - name: INTERNAL_SERVICE_SECRET
               valueFrom:
                 secretKeyRef:
