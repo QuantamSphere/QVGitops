@@ -8,4 +8,4 @@ resources:
 images:
   - name: manojkrishnappa/qvfrontend
     newName: manojkrishnappa/qvfrontend
-    newTag: latest
+    newTag: sha-7d9942356d31e37668220cf5e6997efce9685f94
