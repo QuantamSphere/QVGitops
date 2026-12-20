@@ -7,4 +7,4 @@ resources:
 images:
   - name: manojkrishnappa/qvavabot
     newName: manojkrishnappa/qvavabot
-    newTag: latest
+    newTag: sha-c296bdafb62af07d4d58b39eb4da616285c4904f
